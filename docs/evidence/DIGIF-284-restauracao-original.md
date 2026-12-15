@@ -1,5 +1,15 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Atualização de oferta (prevalece sobre o relato inicial)
+
+Marlon informou R$698,00 e21/12/2026 a10/01/2027. Calendário inclusivo=21dias. Hero, Cycles, Pricing e título agora refletem esses dados. Plano individual333/555, economia111,33dias e datas antigas foram retirados da interface. As fases preservam nomes e objetivos sem inventar distribuição de dias. Depoimentos de exemplo não são mais renderizados; original arquivado sem adulterar citação. Benefícios de preço sem confirmação também foram retirados do card. O aviso agora deixa claro que preço/período foram atualizados e que imagens/conteúdo complementar/checkout ainda são provisórios.
+
+RED: expectativa R$698,00 falhou (zero ocorrências). GREEN: quatro testes de viewport passaram, incluindo ausência de todos os preços/prazos antigos, data ISO e noindex. Build saída0 e diff--check0. Revisão manual do diff e imagem mobile: card único cabe sem overflow, datas e valor corretos. Codex não foi reexecutado, dado bloqueio401 já comprovado. PR7 segue draft, sem publicação ou checkout.
+
+Os hashes em mesa-original-source.json descrevem a recuperação inicial ebb417e, não os arquivos adaptados acima. Hero/Cycles/Pricing deixaram intencionalmente de ser byte-idênticos após este pedido.
+
+## Relato da recuperação inicial (histórico)
+
 - Fonte: `ebb417e` do mesmo repositório, solicitado explicitamente após rejeição da versão Mailchimp. Base desta revisão: `53c5beab42078d2e8fc288fbbd874ec17b25fd6a`.
 - Worktree Orca: `/home/orca/orca/workspaces/ariana-borges/DIGIF-284-restaurar-original`. Branch: `designrique/DIGIF-284-restaurar-original`. Escritor único: Hermes principal; PM anterior terminou com erro de credencial.
 - Sete componentes e tipos foram recuperados sem alterar os bytes. `git hash-object` de Hero, Authority, Cycles, Experience, Pricing, Testimonials e ScrollReveal bate com `git rev-parse ebb417e:components/<nome>.tsx`. Hashes SHA-256 em `mesa-original-source.json`.

@@ -6,7 +6,6 @@ import Authority from './MesaOriginal/components/Authority';
 import Cycles from './MesaOriginal/components/Cycles';
 import Experience from './MesaOriginal/components/Experience';
 import Pricing from './MesaOriginal/components/Pricing';
-import Testimonials from './MesaOriginal/components/Testimonials';
 import ScrollReveal from './MesaOriginal/components/ScrollReveal';
 
 // ponytail: restore the historical sections; reuse the site's nav, footer and chat.
@@ -18,11 +17,11 @@ const MesaDeSalomao: React.FC = () => {
     return (
         <div className="min-h-screen bg-brand-beige overflow-x-hidden selection:bg-brand-lilac selection:text-brand-dark">
             <Helmet>
-                <title>Mesa de Salomão - Jornada de 33 Dias | Prévia histórica</title>
+                <title>Mesa de Salomão - Jornada de 21 Dias | Prévia histórica</title>
                 <meta name="robots" content="noindex, nofollow" />
             </Helmet>
             <aside role="status" className="border-b border-amber-300 bg-amber-50 px-6 py-4 font-sans text-base text-brand-dark">
-                <strong>Prévia histórica, ainda não publicada.</strong> Recuperada do commit ebb417e. Valores, datas, imagens e depoimentos de exemplo precisam de validação. Os botões de inscrição não realizam compras nesta prévia.
+                <strong>Prévia histórica, ainda não publicada.</strong> Layout recuperado do commit ebb417e, com valor e período atualizados para esta edição. Imagens e conteúdo complementar ainda estão em validação. Os botões de inscrição não realizam compras nesta prévia.
                 {' '}<Link to="/" className="underline">Voltar para a home</Link>
             </aside>
             <Hero />
@@ -30,7 +29,6 @@ const MesaDeSalomao: React.FC = () => {
             <ScrollReveal delay={100}><Cycles /></ScrollReveal>
             <ScrollReveal><Experience /></ScrollReveal>
             <ScrollReveal delay={100}><Pricing /></ScrollReveal>
-            <ScrollReveal><Testimonials /></ScrollReveal>
             <ScrollReveal>
                 <section className="py-24 bg-brand-lilac/30 text-center relative overflow-hidden">
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/40 rounded-full blur-3xl -z-10"></div>

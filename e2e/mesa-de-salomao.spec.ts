@@ -25,11 +25,16 @@ for (const width of [320, 390, 768, 1440]) {
     expect(await heading.evaluate(e => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(112);
     await expect(page.getByRole('status')).toContainText('Prévia histórica');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-    for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Ciclo Individual', 'Jornada Completa']) {
+    for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Jornada Completa']) {
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     }
-    await expect(page.getByText('R$333,00', { exact: true })).toBeVisible();
-    await expect(page.getByText('R$555,00', { exact: true })).toBeVisible();
+    await expect(page.getByText('R$698,00', { exact: true })).toHaveCount(1);
+    await expect(page).toHaveTitle(/Jornada de 21 Dias/);
+    await expect(page.locator('time[datetime="2026-12-21"]').first()).toHaveText('21/12/2026');
+    await expect(page.locator('time[datetime="2027-01-10"]').first()).toHaveText('10/01/2027');
+    for (const obsolete of ['R$333,00', 'R$555,00', 'R$111,00', '33 dias', '33 Dias', '12 dias', '11 de dezembro', '01 de janeiro', 'Ciclo Individual', 'MAIS ESCOLHIDO']) {
+      await expect(page.locator('body')).not.toContainText(obsolete);
+    }
     expect(await page.locator('iframe[src*="infinitepay"], a[href*="infinitepay"], form[action]').count()).toBe(0);
     await page.getByRole('button', { name: 'Garantir Minha Vaga' }).first().click();
     expect(context.pages()).toHaveLength(1);
@@ -38,7 +43,7 @@ for (const width of [320, 390, 768, 1440]) {
     expect((await page.reload())?.status()).toBe(200);
     await expect(heading).toBeVisible();
     expect(errors).toEqual([]);
-    for (const section of ['Quem guia sua Jornada?', 'A Estrutura da Transformação', 'Investimento em Você', 'Histórias de Libertação']) {
+    for (const section of ['Quem guia sua Jornada?', 'A Estrutura da Transformação', 'Investimento em Você']) {
       await page.getByRole('heading', { name: section }).scrollIntoViewIfNeeded();
       await page.waitForTimeout(1200); // Wait for the historical ScrollReveal transition.
     }

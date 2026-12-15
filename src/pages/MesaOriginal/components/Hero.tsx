@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
       <div className={`relative z-10 max-w-4xl mx-auto px-6 text-center transition-all duration-1000 transform ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <div className="mb-6 flex justify-center">
           <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-brand-lilac/30 text-brand-lilacDark text-sm font-sans tracking-widest uppercase animate-pulse">
-            <Sparkles size={14} /> Jornada de 33 Dias
+            <Sparkles size={14} /> Jornada de 21 Dias
           </span>
         </div>
         
@@ -37,8 +37,11 @@ const Hero: React.FC = () => {
         </h1>
         
         <p className="font-sans text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-          33 dias de limpeza profunda e abertura energética para transformar sua realidade.
+          21 dias de limpeza profunda e abertura energética para transformar sua realidade.
           Desperte, cure e transforme sua vida.
+          <span className="mt-4 block font-bold">
+            <time dateTime="2026-12-21">21/12/2026</time> a <time dateTime="2027-01-10">10/01/2027</time>
+          </span>
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

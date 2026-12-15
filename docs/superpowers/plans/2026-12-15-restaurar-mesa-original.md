@@ -1,5 +1,11 @@
 # DIGIF-284: recuperar landing histórica
 
+## Adendo prevalente: oferta informada por Marlon
+
+Valor único R$698,00. Período21/12/2026 a10/01/2027,21dias inclusivos (America/Recife). Atualizar Hero, Cycles, Pricing, metadados e testes; remover planos333/555, economia antiga e33dias. Não inventar datas por fase. Depoimentos fictícios ficam fora da renderização, fonte arquivada preservada. Manter prévia/noindex e checkout inativo até resolver conteúdo e destino de inscrição. Nada de merge ou deploy nesta atualização.
+
+## Plano anterior (histórico)
+
 Fonte aprovada: commit `ebb417e` de designrique/site-ariana-borges. Restaurar estrutura original, não a campanha Mailchimp. Base desta revisão: `53c5bea`.
 
 1. Teste RED: a rota deve mostrar o título original, os dois ciclos e os planos de 33 dias; manter CTA na home e rolagem no topo.

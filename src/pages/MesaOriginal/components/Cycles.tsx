@@ -1,19 +1,14 @@
 import React from 'react';
 import { Shield, Sun, Calendar } from 'lucide-react';
-import { Cycle } from '../types';
 
-const cycles: Cycle[] = [
+const cycles = [
   {
     name: "Quebra de Maldição",
-    duration: "21 dias",
-    startDate: "11 de dezembro",
     objective: "Limpeza profunda de bloqueios, traumas e padrões ancestrais.",
     icon: 'shield'
   },
   {
     name: "Abre Caminho",
-    duration: "12 dias",
-    startDate: "01 de janeiro",
     objective: "Ativação de prosperidade, novas oportunidades e magnetismo.",
     icon: 'sun'
   }
@@ -26,7 +21,8 @@ const Cycles: React.FC = () => {
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl text-brand-dark mb-4">A Estrutura da Transformação</h2>
           <p className="font-sans text-gray-600 max-w-2xl mx-auto">
-            A Mesa de Salomão é um ritual profundo dividido em dois momentos cruciais, totalizando 33 dias de imersão espiritual.
+            A jornada acontece de 21/12/2026 a 10/01/2027, totalizando 21 dias de imersão espiritual.
+            Os temas trabalhados são Quebra de Maldição e Abre Caminho.
           </p>
         </div>
 
@@ -48,7 +44,7 @@ const Cycles: React.FC = () => {
                 <h3 className="font-serif text-3xl mb-2 text-brand-dark">{cycle.name}</h3>
                 <div className="flex items-center gap-2 text-brand-lilacDark font-bold font-sans mb-4 uppercase tracking-wide text-sm">
                   <Calendar size={14} />
-                  {cycle.duration} • Início: {cycle.startDate}
+                  Durante a jornada
                 </div>
                 
                 <p className="font-sans text-gray-600 text-lg">
@@ -61,7 +57,7 @@ const Cycles: React.FC = () => {
 
         <div className="mt-12 text-center">
            <div className="inline-flex flex-col items-center">
-              <span className="font-serif text-5xl text-brand-gold mb-2">33</span>
+              <span className="font-serif text-5xl text-brand-gold mb-2">21</span>
               <span className="font-sans text-gray-500 uppercase tracking-widest text-sm">Dias Totais</span>
            </div>
         </div>
