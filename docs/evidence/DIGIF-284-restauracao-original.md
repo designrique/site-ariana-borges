@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Foto de Ariana solicitada por Henrique
+
+A seção Quem guia sua Jornada agora reutiliza `/perfil-ariana-borges.webp`, o mesmo asset de `AboutIntro` na home principal. Sem cópia nova ou alteração de layout. SHA-256 local e do arquivo obtido em https://arianaborges.com/perfil-ariana-borges.webp coincidem: `2cc56b1bc4c63d1b1b3faad6809bb46e64d79e0d3478b75759241c40559232b2`. RED em 390px recebeu o placeholder picsum em vez do perfil; GREEN passou em 320/390/768/1440, incluindo src e naturalWidth=1280. Build e diff-check passaram. Prévia externa confirmou 1280x853 e inspeção visual da seção. Revisão manual do diff de uma linha; revisão independente permanece pendente. Produção/checkout não alterados.
+
 ## Imagem aprovada por Marlon e prévia navegável
 
 - Pedido: substituir a igreja no fundo do Hero pelo JPEG enviado; manter layout, contraste/overlay e demais seções. Asset local `public/mesa-de-salomao-mandala.jpeg`, 1024x1024, cópia sem recompressão. SHA-256 idêntico ao anexo: `e31a137bfe753a8e770b6dc882c6cc1eb2d4c47011d7b1297701eecb21134a55`.
