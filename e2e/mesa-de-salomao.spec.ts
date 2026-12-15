@@ -21,6 +21,9 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page).toHaveURL(/\/mesa-de-salomao$/);
     const heading = page.getByRole('heading', { name: title });
     await expect(heading).toBeVisible();
+    const heroImage = page.getByRole('img', { name: 'Mesa de Salomão com círculos e símbolos dourados' });
+    await expect(heroImage).toHaveAttribute('src', '/mesa-de-salomao-mandala.jpeg');
+    await expect.poll(() => heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1024);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     expect(await heading.evaluate(e => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(112);
     await expect(page.getByRole('status')).toContainText('Prévia histórica');

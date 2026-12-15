@@ -17,8 +17,8 @@ const Hero: React.FC = () => {
       {/* Background Image with Parallax */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
-          src="https://picsum.photos/1920/1080?grayscale&blur=2" 
-          alt="Natureza Espiritual" 
+          src="/mesa-de-salomao-mandala.jpeg"
+          alt="Mesa de Salomão com círculos e símbolos dourados"
           className="w-full h-[120%] object-cover opacity-30 transition-transform duration-75 ease-out"
           style={{ transform: `translateY(${scrollY * 0.4}px)` }}
         />

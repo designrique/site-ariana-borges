@@ -1,5 +1,12 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Imagem aprovada por Marlon e prévia navegável
+
+- Pedido: substituir a igreja no fundo do Hero pelo JPEG enviado; manter layout, contraste/overlay e demais seções. Asset local `public/mesa-de-salomao-mandala.jpeg`, 1024x1024, cópia sem recompressão. SHA-256 idêntico ao anexo: `e31a137bfe753a8e770b6dc882c6cc1eb2d4c47011d7b1297701eecb21134a55`.
+- RED em 390px: nova imagem ausente. GREEN: 4/4 Playwright (320, 390, 768, 1440), verificando src local e decodificação naturalWidth=1024, além dos aceites anteriores. `npm run build` passou; `git diff --check` passou após remover espaços finais nas linhas alteradas. Não há scripts de lint/format no manifest. Revisão manual do diff: somente asset/src/alt/asserts e evidências; revisão independente continua pendente conforme relato histórico.
+- Prévia externa: https://previa-mesa.arianaborges.com/mesa-de-salomao . Navegador confirmou a imagem servida no mesmo domínio e dimensões 1024x1024; inspeção visual confirmou substituição da igreja e manutenção da leitura. Nenhum merge ou publicação em produção.
+- Lifecycle da prévia: Vite `proc_4ee7aa91073d` porta loopback 4185; túnel nomeado `491ce312-8540-4615-a6c6-c95a86bfb017`, processo `proc_a968ad6a26c3`. Ambos persistentes durante revisão. Credencial fora do repositório, não registrada aqui. Outros placeholders de fotos e prévia de aula continuam pendentes; checkout permanece desativado.
+
 ## Atualização de oferta (prevalece sobre o relato inicial)
 
 Marlon informou R$698,00 e21/12/2026 a10/01/2027. Calendário inclusivo=21dias. Hero, Cycles, Pricing e título agora refletem esses dados. Plano individual333/555, economia111,33dias e datas antigas foram retirados da interface. As fases preservam nomes e objetivos sem inventar distribuição de dias. Depoimentos de exemplo não são mais renderizados; original arquivado sem adulterar citação. Benefícios de preço sem confirmação também foram retirados do card. O aviso agora deixa claro que preço/período foram atualizados e que imagens/conteúdo complementar/checkout ainda são provisórios.
