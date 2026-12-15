@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Cabeçalho do investimento ampliado
+
+Pedido de Marlon aplicado a título e linha do período: 48/60px bold e 20/24px semibold, respectivamente, com contraste escuro e fundo lilás suave no período. RED390 mediu36px contra48px; GREEN4/4 viewports, build e diff-check passaram. Navegador público confirmou60px/700 e24px/600, sem overflow; inspeção visual após animação/ajuste abaixo do header. Revisão manual do diff de classes; revisão independente permanece pendente. Texto, valor e pagamentos preservados.
+
 ## Destaque do indicador de duração
 
 Pedido de Marlon aplicado apenas no badge 21 Dias Totais: número72px mobile/96px desktop em peso700, rótulo16/18px em peso700, contraste escuro, fundo branco e borda dourada com tokens existentes. RED390 mediu48px (falha esperada); GREEN4/4 viewports, build e diff-check passaram. Navegador público mediu96px/700, rótulo18px, sem overflow e inspeção visual confirmou o destaque. Revisão manual do diff; sem revisão independente nova. Demais textos, pagamentos e produção intactos.

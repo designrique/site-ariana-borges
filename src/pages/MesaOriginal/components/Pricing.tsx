@@ -16,8 +16,8 @@ const Pricing: React.FC = () => {
     <section className="py-24 bg-white" id="investimento">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl text-brand-dark mb-4">Investimento em Você</h2>
-          <p className="font-sans text-gray-600">Jornada de 21/12/2026 a 10/01/2027.</p>
+          <h2 className="font-serif text-5xl md:text-6xl font-bold leading-tight text-brand-dark mb-6">Investimento em Você</h2>
+          <p className="inline-block rounded-2xl bg-brand-lilac/20 px-5 py-4 font-sans text-xl md:text-2xl font-semibold leading-relaxed text-brand-dark">Jornada de 21/12/2026 a 10/01/2027.</p>
         </div>
 
         <div className="grid gap-8 max-w-lg mx-auto">

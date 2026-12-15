@@ -34,6 +34,12 @@ for (const width of [320, 390, 768, 1440]) {
     for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Jornada Completa']) {
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     }
+    const investmentHeading = page.getByRole('heading', { name: 'Investimento em Você', exact: true });
+    const investmentPeriod = page.getByText('Jornada de 21/12/2026 a 10/01/2027.', { exact: true });
+    expect(await investmentHeading.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 60 : 48);
+    expect(await investmentHeading.evaluate(e => parseInt(getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(700);
+    expect(await investmentPeriod.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 24 : 20);
+    expect(await investmentPeriod.evaluate(e => parseInt(getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
     const durationLabel = page.getByText('Dias Totais', { exact: true });
     const durationNumber = durationLabel.locator('..').getByText('21', { exact: true });
     expect(await durationNumber.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 96 : 72);
