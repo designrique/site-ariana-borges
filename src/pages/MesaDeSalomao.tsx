@@ -2,7 +2,12 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
-const MesaDeSalomao: React.FC = () => (
+const MesaDeSalomao: React.FC = () => {
+    React.useLayoutEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }, []);
+
+    return (
     <div className="bg-brand-beige text-brand-dark">
         <Helmet>
             <title>Mesa de Salomão - Libertação de Maldições | Instituto Ariana Borges</title>
@@ -31,6 +36,7 @@ const MesaDeSalomao: React.FC = () => (
             </div>
         </article>
     </div>
-);
+    );
+};
 
 export default MesaDeSalomao;

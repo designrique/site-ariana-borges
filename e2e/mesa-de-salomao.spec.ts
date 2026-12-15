@@ -47,3 +47,32 @@ for (const width of [320, 390, 768, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const method of ['mouse', 'teclado'] as const) {
+  test(`início da página fica visível após navegação por ${method}`, async ({ page, context }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto('/');
+    const link = page.getByRole('link', { name: 'Conhecer a Mesa de Salomão' });
+    await link.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (method === 'mouse') await link.click();
+    else { await link.focus(); await page.keyboard.press('Enter'); }
+    await expect(page).toHaveURL('http://127.0.0.1:4184/mesa-de-salomao');
+    const heading = page.getByRole('heading', { name: 'Sente que a sua vida foi "amarrada"?' });
+    await expect(heading).toBeVisible();
+    await expect.poll(async () => heading.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(await page.locator('nav').evaluate(el => el.getBoundingClientRect().bottom));
+    expect(context.pages()).toHaveLength(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test('acesso direto e reload mantêm título e largura', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect((await page.goto('/mesa-de-salomao'))?.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Sente que a sua vida foi "amarrada"?' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await page.reload())?.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Sente que a sua vida foi "amarrada"?' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
