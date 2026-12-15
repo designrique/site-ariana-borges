@@ -56,9 +56,9 @@ const Cycles: React.FC = () => {
         </div>
 
         <div className="mt-12 text-center">
-           <div className="inline-flex flex-col items-center">
-              <span className="font-serif text-5xl text-brand-gold mb-2">21</span>
-              <span className="font-sans text-gray-500 uppercase tracking-widest text-sm">Dias Totais</span>
+           <div className="inline-flex flex-col items-center rounded-3xl border-2 border-brand-gold bg-white px-10 py-8 shadow-lg">
+              <span className="font-serif text-7xl md:text-8xl font-bold leading-none text-brand-dark mb-3">21</span>
+              <span className="font-sans text-brand-dark font-bold uppercase tracking-widest text-base md:text-lg">Dias Totais</span>
            </div>
         </div>
       </div>

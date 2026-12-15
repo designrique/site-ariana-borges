@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Destaque do indicador de duração
+
+Pedido de Marlon aplicado apenas no badge 21 Dias Totais: número72px mobile/96px desktop em peso700, rótulo16/18px em peso700, contraste escuro, fundo branco e borda dourada com tokens existentes. RED390 mediu48px (falha esperada); GREEN4/4 viewports, build e diff-check passaram. Navegador público mediu96px/700, rótulo18px, sem overflow e inspeção visual confirmou o destaque. Revisão manual do diff; sem revisão independente nova. Demais textos, pagamentos e produção intactos.
+
 ## Remoção da thumbnail e auditoria de pagamento
 
 Removido o bloco inteiro de vídeo fictício de Experience (imagem Picsum, play e decoração), preservando texto/lista. RED390 encontrou uma Preview Aula; GREEN4/4 confirma zero imagens Picsum, conteúdo preservado, imagens oficiais e oferta anteriores. Build/diff-check passaram. Prévia externa: zero imagens genéricas, seção validada visualmente após ScrollReveal. Revisão manual do diff; revisão independente segue pendente.

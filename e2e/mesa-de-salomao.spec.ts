@@ -34,6 +34,11 @@ for (const width of [320, 390, 768, 1440]) {
     for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Jornada Completa']) {
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     }
+    const durationLabel = page.getByText('Dias Totais', { exact: true });
+    const durationNumber = durationLabel.locator('..').getByText('21', { exact: true });
+    expect(await durationNumber.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 96 : 72);
+    expect(await durationNumber.evaluate(e => parseInt(getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(700);
+    expect(await durationLabel.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
     await expect(page.getByRole('img', { name: 'Preview Aula', exact: true })).toHaveCount(0);
     await expect(page.getByText('Gravação exclusiva da sintonização enviada diariamente', { exact: true })).toBeVisible();
     await expect(page.locator('img[src*="picsum.photos"]')).toHaveCount(0);
