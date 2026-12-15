@@ -23,8 +23,8 @@ const Experience: React.FC = () => {
               "Acesso vitalício ao conteúdo dos ciclos"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <CheckCircle2 className="text-brand-gold shrink-0 mt-1" size={20} />
-                <span className="font-sans text-gray-700">{item}</span>
+                <CheckCircle2 className="text-brand-gold shrink-0 mt-1" size={28} />
+                <span className="font-sans text-xl md:text-2xl font-semibold text-brand-dark">{item}</span>
               </li>
             ))}
           </ul>

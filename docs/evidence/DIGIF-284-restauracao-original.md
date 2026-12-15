@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Lista de benefícios ampliada
+
+Itens de Experience agora20/24px semibold em cinza escuro, com check28px dourado. RED390 mediu16px; GREEN4/4 viewports, build e diff-check passaram. Navegador público confirmou24px/600, cor rgb44 44 44, sem overflow e inspeção visual confirmou legibilidade. Textos e demais seções preservados; sem produção.
+
 ## Ajustes de texto em Authority
 
 Removida a comparação com Elaine Ourives e Max Tovar; a frase segue com Ariana conduz movimentos... Substituído Minha promessa por Minha proposta na citação. RED confirmou ambas as presenças indesejadas; GREEN4/4 viewports, build e diff-check passaram. Prévia pública: Elaine/Max Tovar/Minha promessa ausentes e nova redação presente, com inspeção visual da seção. Demais textos, imagens e pagamentos preservados; sem produção.

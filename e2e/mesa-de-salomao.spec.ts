@@ -49,6 +49,9 @@ for (const width of [320, 390, 768, 1440]) {
     expect(await durationNumber.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 96 : 72);
     expect(await durationNumber.evaluate(e => parseInt(getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(700);
     expect(await durationLabel.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
+    const benefit = page.getByText('Mantém sua vibração elevada durante as 24h', { exact: true });
+    expect(await benefit.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 24 : 20);
+    expect(await benefit.evaluate(e => parseInt(getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
     await expect(page.getByRole('img', { name: 'Preview Aula', exact: true })).toHaveCount(0);
     await expect(page.getByText('Gravação exclusiva da sintonização enviada diariamente', { exact: true })).toBeVisible();
     await expect(page.locator('img[src*="picsum.photos"]')).toHaveCount(0);
