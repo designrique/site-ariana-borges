@@ -34,6 +34,10 @@ for (const width of [320, 390, 768, 1440]) {
     for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Jornada Completa']) {
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     }
+    await expect(page.locator('body')).not.toContainText('Elaine Ourives');
+    await expect(page.locator('body')).not.toContainText('Max Tovar');
+    await expect(page.locator('body')).not.toContainText('Minha promessa');
+    await expect(page.locator('body')).toContainText('Minha proposta é guiar você');
     const investmentHeading = page.getByRole('heading', { name: 'Investimento em Você', exact: true });
     const investmentPeriod = page.getByText('Jornada de 21/12/2026 a 10/01/2027.', { exact: true });
     expect(await investmentHeading.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(width >= 768 ? 60 : 48);

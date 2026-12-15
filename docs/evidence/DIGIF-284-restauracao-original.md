@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Ajustes de texto em Authority
+
+Removida a comparação com Elaine Ourives e Max Tovar; a frase segue com Ariana conduz movimentos... Substituído Minha promessa por Minha proposta na citação. RED confirmou ambas as presenças indesejadas; GREEN4/4 viewports, build e diff-check passaram. Prévia pública: Elaine/Max Tovar/Minha promessa ausentes e nova redação presente, com inspeção visual da seção. Demais textos, imagens e pagamentos preservados; sem produção.
+
 ## Cabeçalho do investimento ampliado
 
 Pedido de Marlon aplicado a título e linha do período: 48/60px bold e 20/24px semibold, respectivamente, com contraste escuro e fundo lilás suave no período. RED390 mediu36px contra48px; GREEN4/4 viewports, build e diff-check passaram. Navegador público confirmou60px/700 e24px/600, sem overflow; inspeção visual após animação/ajuste abaixo do header. Revisão manual do diff de classes; revisão independente permanece pendente. Texto, valor e pagamentos preservados.
