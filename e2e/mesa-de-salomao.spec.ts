@@ -34,6 +34,9 @@ for (const width of [320, 390, 768, 1440]) {
     for (const name of ['A Estrutura da Transformação', 'Quebra de Maldição', 'Abre Caminho', 'Investimento em Você', 'Jornada Completa']) {
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     }
+    await expect(page.getByRole('img', { name: 'Preview Aula', exact: true })).toHaveCount(0);
+    await expect(page.getByText('Gravação exclusiva da sintonização enviada diariamente', { exact: true })).toBeVisible();
+    await expect(page.locator('img[src*="picsum.photos"]')).toHaveCount(0);
     await expect(page.getByText('R$698,00', { exact: true })).toHaveCount(1);
     await expect(page).toHaveTitle(/Jornada de 21 Dias/);
     await expect(page.locator('time[datetime="2026-12-21"]').first()).toHaveText('21/12/2026');

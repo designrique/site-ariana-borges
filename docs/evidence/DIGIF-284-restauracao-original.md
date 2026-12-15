@@ -1,5 +1,11 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Remoção da thumbnail e auditoria de pagamento
+
+Removido o bloco inteiro de vídeo fictício de Experience (imagem Picsum, play e decoração), preservando texto/lista. RED390 encontrou uma Preview Aula; GREEN4/4 confirma zero imagens Picsum, conteúdo preservado, imagens oficiais e oferta anteriores. Build/diff-check passaram. Prévia externa: zero imagens genéricas, seção validada visualmente após ScrollReveal. Revisão manual do diff; revisão independente segue pendente.
+
+Pagamento revisado, não ativado: os botões atuais em Hero/Pricing não possuem href/handler. `Portal5_5/checkout.ts` é outra oferta (gravação avulsa130), não corresponde à jornada698. Histórico `3ffd83c:netlify/functions/create-checkout.ts` criava checkout555 com redirect/webhook do Netlify antigo; `c7b52ff` apontava Greenn, não InfinitePay. Nenhum URL atual698 foi informado no histórico de mensagens do usuário desta sessão nem localizado nas fontes consultadas. Não reutilizar destinos antigos, não chamar a API para gerar cobrança e não mudar webhooks. Pendente: URL oficial InfinitePay da oferta atual para validar produto/valor antes de conectar os botões.
+
 ## Foto de Ariana solicitada por Henrique
 
 A seção Quem guia sua Jornada agora reutiliza `/perfil-ariana-borges.webp`, o mesmo asset de `AboutIntro` na home principal. Sem cópia nova ou alteração de layout. SHA-256 local e do arquivo obtido em https://arianaborges.com/perfil-ariana-borges.webp coincidem: `2cc56b1bc4c63d1b1b3faad6809bb46e64d79e0d3478b75759241c40559232b2`. RED em 390px recebeu o placeholder picsum em vez do perfil; GREEN passou em 320/390/768/1440, incluindo src e naturalWidth=1280. Build e diff-check passaram. Prévia externa confirmou 1280x853 e inspeção visual da seção. Revisão manual do diff de uma linha; revisão independente permanece pendente. Produção/checkout não alterados.
