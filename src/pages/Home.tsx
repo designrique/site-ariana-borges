@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Hero from '@/components/Hero';
 import Pillars from '@/components/Pillars';
@@ -23,6 +24,14 @@ const Home: React.FC = () => {
             <ScrollReveal>
                 <Pillars />
             </ScrollReveal>
+
+            <section className="bg-white py-14 md:py-20">
+                <div className="mx-auto max-w-4xl px-6 text-center">
+                    <h2 className="font-serif text-3xl md:text-4xl text-brand-dark mb-4">Mesa de Salomão</h2>
+                    <p className="font-sans text-brand-dark text-lg leading-relaxed mb-8">A Mesa de Salomão utiliza a sabedoria ancestral e a geometria sagrada.</p>
+                    <Link to="/mesa-de-salomao" className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-brand-lilacDark px-7 py-3 font-sans font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark">Conhecer a Mesa de Salomão</Link>
+                </div>
+            </section>
 
             <ScrollReveal delay={100}>
                 <AboutIntro />
