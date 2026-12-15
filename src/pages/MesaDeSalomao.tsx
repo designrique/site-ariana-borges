@@ -1,41 +1,47 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import Hero from './MesaOriginal/components/Hero';
+import Authority from './MesaOriginal/components/Authority';
+import Cycles from './MesaOriginal/components/Cycles';
+import Experience from './MesaOriginal/components/Experience';
+import Pricing from './MesaOriginal/components/Pricing';
+import Testimonials from './MesaOriginal/components/Testimonials';
+import ScrollReveal from './MesaOriginal/components/ScrollReveal';
 
+// ponytail: restore the historical sections; reuse the site's nav, footer and chat.
 const MesaDeSalomao: React.FC = () => {
     React.useLayoutEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, []);
 
     return (
-    <div className="bg-brand-beige text-brand-dark">
-        <Helmet>
-            <title>Mesa de Salomão - Libertação de Maldições | Instituto Ariana Borges</title>
-        </Helmet>
-        <article className="mx-auto max-w-6xl px-6 py-12 md:py-20">
-            <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
-                <div>
-                    <p className="mb-4 font-sans text-base font-bold text-brand-lilacDark">Mesa de Salomão - Libertação de Maldições</p>
-                    <h1 className="mb-8 font-serif text-4xl leading-tight md:text-5xl">Sente que a sua vida foi &quot;amarrada&quot;?</h1>
-                    <div className="space-y-5 font-sans text-base leading-relaxed md:text-lg">
-                        <p>Olá, Alma em Evolução,</p>
-                        <p>Você sente que, por mais que se esforce, existe uma barreira invisível travando os seus passos?</p>
-                        <p>Muitas pessoas vivem sob o peso de maldições instaladas, inveja acumulada ou laços espirituais que impedem qualquer tentativa de evolução. É o ciclo exaustivo de &quot;nadar para morrer na praia&quot;.</p>
-                        <p>Se as portas se fecham sem explicação, isso não é falta de sorte. É um bloqueio frequencial que exige uma intervenção profunda.</p>
-                        <p>A Mesa de Salomão utiliza a sabedoria ancestral e a geometria sagrada para realizar uma limpeza de quebra de maldição, atuando em:</p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Dissolução de pragas e demandas espirituais;</li>
-                            <li>Quebra de padrões de escassez hereditária;</li>
-                            <li>Abertura total de caminhos profissionais e pessoais.</li>
-                        </ul>
-                        <p>Você não nasceu para carregar fardos que não são seus. A abundância é o seu estado natural.</p>
+        <div className="min-h-screen bg-brand-beige overflow-x-hidden selection:bg-brand-lilac selection:text-brand-dark">
+            <Helmet>
+                <title>Mesa de Salomão - Jornada de 33 Dias | Prévia histórica</title>
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
+            <aside role="status" className="border-b border-amber-300 bg-amber-50 px-6 py-4 font-sans text-base text-brand-dark">
+                <strong>Prévia histórica, ainda não publicada.</strong> Recuperada do commit ebb417e. Valores, datas, imagens e depoimentos de exemplo precisam de validação. Os botões de inscrição não realizam compras nesta prévia.
+                {' '}<Link to="/" className="underline">Voltar para a home</Link>
+            </aside>
+            <Hero />
+            <ScrollReveal><Authority /></ScrollReveal>
+            <ScrollReveal delay={100}><Cycles /></ScrollReveal>
+            <ScrollReveal><Experience /></ScrollReveal>
+            <ScrollReveal delay={100}><Pricing /></ScrollReveal>
+            <ScrollReveal><Testimonials /></ScrollReveal>
+            <ScrollReveal>
+                <section className="py-24 bg-brand-lilac/30 text-center relative overflow-hidden">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/40 rounded-full blur-3xl -z-10"></div>
+                    <div className="max-w-4xl mx-auto px-6">
+                        <h2 className="font-serif text-4xl md:text-5xl text-brand-dark mb-6">Este é o momento de libertar-se e expandir sua vida</h2>
+                        <p className="font-sans text-gray-600 text-lg mb-10">Não deixe para depois a transformação que você pode iniciar agora.</p>
+                        <button className="bg-brand-lilacDark hover:bg-brand-gold text-white font-sans font-bold py-5 px-10 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 text-lg transform hover:-translate-y-1 hover:scale-105">Garanta sua vaga na Mesa de Salomão</button>
                     </div>
-                    <Link to="/" className="mt-10 inline-flex min-h-[44px] items-center justify-center rounded-full bg-brand-lilacDark px-7 py-3 font-sans font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark">Voltar para a home</Link>
-                </div>
-                <img src="/mesa-de-salomao.png" alt="Imagem da Mesa de Salomão" className="h-auto w-full rounded-2xl" />
-            </div>
-        </article>
-    </div>
+                </section>
+            </ScrollReveal>
+        </div>
     );
 };
 

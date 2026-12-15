@@ -1,0 +1,16 @@
+# DIGIF-284: restauração original, prévia não publicada
+
+- Fonte: `ebb417e` do mesmo repositório, solicitado explicitamente após rejeição da versão Mailchimp. Base desta revisão: `53c5beab42078d2e8fc288fbbd874ec17b25fd6a`.
+- Worktree Orca: `/home/orca/orca/workspaces/ariana-borges/DIGIF-284-restaurar-original`. Branch: `designrique/DIGIF-284-restaurar-original`. Escritor único: Hermes principal; PM anterior terminou com erro de credencial.
+- Sete componentes e tipos foram recuperados sem alterar os bytes. `git hash-object` de Hero, Authority, Cycles, Experience, Pricing, Testimonials e ScrollReveal bate com `git rev-parse ebb417e:components/<nome>.tsx`. Hashes SHA-256 em `mesa-original-source.json`.
+- Alteração de integração declarada: nav/footer/widget são os do site atual, não duplicados. O shell usa os tokens atuais (lilás atual difere do hexadecimal antigo). Aviso explícito de prévia e meta `noindex, nofollow`; não removidos para simular produção.
+- RED: teste em 390px falhou pelo título original ausente na versão Mailchimp. GREEN: `CHROME=/opt/google/chrome/chrome npx playwright test -c playwright.mesa.config.ts`, quatro larguras (320, 390, 768, 1440), navegação, fonte histórica, planos, reload, overflow e ausência de checkout. Quatro passaram. Nenhuma API, formulário, pagamento ou lead real disparado; rede externa bloqueada.
+- `npm run build`: saída 0, `tsc && vite build && node scripts/build-api.mjs`. Avisos não bloqueantes: Browserslist antigo e bundle >500kB. Repo não define lint/format no package.json. `git diff --check`: saída 0.
+- Screenshots em `mesa-original-<largura>.png`. ScrollReveal histórico precisa ser acionado por rolagem antes de captura integral; os testes agora fazem isso explicitamente.
+
+## Bloqueios para publicação
+
+1. Preços R$333,00 e R$555,00, benefícios, duração de 33 dias e datas antigas (11 de dezembro, 01 de janeiro) não receberam confirmação comercial atual da Ariana. Não interpretar um sim à restauração como aprovação destes dados.
+2. Fonte inicial é um protótipo: fotos são `picsum.photos`, depoimentos têm nomes e fotos genéricos, preview da aula não possui vídeo funcional. Devem ser validados/substituídos antes de publicação. Rede externa bloqueada nos testes, então fotos não estão comprovadas pelas capturas.
+3. Diferente da resposta anterior, `ebb417e` NÃO contém CheckoutModal/CheckoutContext: `git show ebb417e:components/CheckoutModal.tsx` falha. Botões originais não têm handlers. Gemini antigo não foi reativado; não foi inventado checkout para completar artificialmente a entrega.
+4. Esta branch é exclusivamente de revisão. Nenhum merge/deploy/substituição da página pública foi feito nesta restauração. O anúncio anterior de conclusão não deve ser reutilizado como evidência.
