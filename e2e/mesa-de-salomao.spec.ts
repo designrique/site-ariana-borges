@@ -116,13 +116,15 @@ for (const scenario of ['pending', 'paid', 'error', 'wrong-product'] as const) {
   test(`retorno da Mesa: ${scenario}, provedor simulado`, async ({ page }) => {
     await page.route('**/api/verify-payment', route => route.fulfill({
       status: scenario === 'error' ? 502 : 200,
-      json: { success: true, paid: scenario !== 'pending', product: scenario === 'wrong-product' ? 'clube' : 'mesa-salomao-2026', amount: 69800 },
+      json: { success: true, paid: scenario !== 'pending', product: scenario === 'wrong-product' ? 'clube' : 'mesa-salomao-2026', amount: 69800, group_url: 'https://chat.whatsapp.com/ABCDEFGHIJKLMNOPQRSTUV?s=sh&p=a&iam=2' },
     }));
     await page.goto('/mesa-de-salomao/obrigado?order_nsu=fixture&slug=fixture&transaction_nsu=fixture');
     const expectedTitle = scenario === 'paid' ? 'Pagamento da Mesa de Salomão confirmado' : scenario === 'error' ? 'Não foi possível verificar o pagamento' : 'Pagamento ainda não confirmado';
     await expect(page.getByRole('heading', { name: expectedTitle, exact: true })).toBeVisible();
     if (scenario !== 'paid') await expect(page.getByRole('heading', { name: 'Pagamento da Mesa de Salomão confirmado', exact: true })).toHaveCount(0);
-    await expect(page.locator('a[href*="chat.whatsapp.com"]')).toHaveCount(0);
+    if (scenario === 'paid') {
+      await expect(page.getByRole('link', { name: 'Entrar no grupo da Mesa de Salomão' })).toHaveAttribute('href', 'https://chat.whatsapp.com/ABCDEFGHIJKLMNOPQRSTUV?s=sh&p=a&iam=2');
+    } else await expect(page.locator('a[href*="chat.whatsapp.com"]')).toHaveCount(0);
   });
 }
 
@@ -132,6 +134,7 @@ test('retorno sem parâmetros não declara compra nem dispara consulta', async (
   await page.goto('/mesa-de-salomao/obrigado');
   await expect(page.getByRole('heading', { name: 'Dados de pagamento não informados' })).toBeVisible();
   expect(calls).toBe(0);
+  await expect(page.locator('a[href*="chat.whatsapp.com"]')).toHaveCount(0);
 });
 
 test('publicação remove aviso de prévia e permite indexação somente no domínio real', async ({ page, baseURL }) => {
