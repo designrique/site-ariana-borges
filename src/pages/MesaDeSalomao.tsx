@@ -19,8 +19,28 @@ const MesaDeSalomao: React.FC = () => {
     return (
         <div className="min-h-screen bg-brand-beige overflow-x-hidden selection:bg-brand-lilac selection:text-brand-dark">
             <Helmet>
-                <title>{`Mesa de Salomão - Jornada de 21 Dias${isPreview ? ' | Prévia histórica' : ''}`}</title>
+                <title>{`Mesa de Salomão | 21 dias com Ariana Borges${isPreview ? ' | Prévia histórica' : ''}`}</title>
                 <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'index, follow'} />
+                <meta name="description" content="Uma jornada de 21 dias de autoconhecimento e expansão com Ariana Borges, com acompanhamento diário. De 21/12/2026 a 10/01/2027." />
+                <link rel="canonical" href="https://arianaborges.com/mesa-de-salomao" />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://arianaborges.com/mesa-de-salomao" />
+                <meta property="og:site_name" content="Instituto Ariana Borges" />
+                <meta property="og:title" content="Mesa de Salomão | 21 dias com Ariana Borges" />
+                <meta property="og:description" content="Uma jornada de 21 dias de autoconhecimento e expansão com Ariana Borges, com acompanhamento diário. De 21/12/2026 a 10/01/2027." />
+                <meta property="og:image" content="https://arianaborges.com/og-mesa-de-salomao.jpg" />
+                <meta property="og:image:secure_url" content="https://arianaborges.com/og-mesa-de-salomao.jpg" />
+                <meta property="og:image:type" content="image/jpeg" />
+                <meta property="og:image:alt" content="Mesa de Salomão, 21 dias com Ariana Borges. De 21/12/2026 a 10/01/2027, com a mandala dourada da jornada." />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta property="og:locale" content="pt_BR" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:url" content="https://arianaborges.com/mesa-de-salomao" />
+                <meta name="twitter:title" content="Mesa de Salomão | 21 dias com Ariana Borges" />
+                <meta name="twitter:description" content="Uma jornada de 21 dias de autoconhecimento e expansão com Ariana Borges, com acompanhamento diário. De 21/12/2026 a 10/01/2027." />
+                <meta name="twitter:image" content="https://arianaborges.com/og-mesa-de-salomao.jpg" />
+                <meta name="twitter:image:alt" content="Mesa de Salomão, 21 dias com Ariana Borges. De 21/12/2026 a 10/01/2027, com a mandala dourada da jornada." />
             </Helmet>
             {isPreview && <aside role="status" className="border-b border-amber-300 bg-amber-50 px-6 py-4 font-sans text-base text-brand-dark">
                 <strong>Prévia histórica, ainda não publicada.</strong> Layout recuperado do commit ebb417e, com valor e período atualizados para esta edição. Imagens e conteúdo complementar ainda estão em validação. Integração de pagamento em validação; o checkout depende da habilitação do servidor. Não efetue pagamentos durante a revisão.

@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           main: './index.html',
+          mesadesalomao: './mesadesalomao.html',
           encontrodeusas: './encontrodeusas.html',
           clubelivromulhermaravilha: './clubelivromulhermaravilha.html',
           dedomagnetico: './dedomagnetico.html',
