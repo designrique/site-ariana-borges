@@ -134,6 +134,18 @@ test('retorno sem parâmetros não declara compra nem dispara consulta', async (
   expect(calls).toBe(0);
 });
 
+test('publicação remove aviso de prévia e permite indexação somente no domínio real', async ({ page, baseURL }) => {
+  await page.route('https://arianaborges.com/**', async route => {
+    const url = new URL(route.request().url());
+    await route.fulfill({ response: await route.fetch({ url: baseURL + url.pathname + url.search }) });
+  });
+  await page.goto('https://arianaborges.com/mesa-de-salomao');
+  await expect(page.getByRole('heading', { name: /Mesa de Salomão/i }).first()).toBeVisible();
+  await expect(page.getByText('Prévia histórica, ainda não publicada.', { exact: true })).toHaveCount(0);
+  await expect(page).not.toHaveTitle(/Prévia/);
+  await expect(page.locator('meta[name=robots]').last()).toHaveAttribute('content', 'index, follow');
+});
+
 test('destino com porta não autorizada é recusado no formulário', async ({ page }) => {
   await page.route('**/api/create-checkout', route => route.fulfill({ json: { checkout_url: 'https://checkout.infinitepay.io:444/institutoarianaborges/fixture' } }));
   await page.goto('/mesa-de-salomao');

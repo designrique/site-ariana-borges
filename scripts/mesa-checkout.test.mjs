@@ -79,6 +79,7 @@ test('Mesa: preço fixo, identidade persistida, validação, isolamento e idempo
     const emails = calls.filter(c => c.url.includes('brevo'));
     assert.equal(emails.length, 1);
     assert.equal(emails[0].body.to[0].email, customer.email);
+    assert.equal(emails[0].body.sender.email, 'nao-responda@arianaborges.com');
     assert.match(emails[0].body.subject, /Mesa de Salomão/);
     assert.doesNotMatch(JSON.stringify(emails), /Clube do Livro|EAEoS3N7tCWKMO81NY9Uv8|Ger8AXq6rUyGxic3ijbXlf/);
     await call(webhook, { ...params, invoice_slug: id });

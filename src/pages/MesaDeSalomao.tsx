@@ -11,6 +11,7 @@ import ScrollReveal from './MesaOriginal/components/ScrollReveal';
 
 // ponytail: restore the historical sections; reuse the site's nav, footer and chat.
 const MesaDeSalomao: React.FC = () => {
+    const isPreview = !['arianaborges.com', 'www.arianaborges.com', 'mesa.arianaborges.com'].includes(window.location.hostname);
     React.useLayoutEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, []);
@@ -18,13 +19,13 @@ const MesaDeSalomao: React.FC = () => {
     return (
         <div className="min-h-screen bg-brand-beige overflow-x-hidden selection:bg-brand-lilac selection:text-brand-dark">
             <Helmet>
-                <title>Mesa de Salomão - Jornada de 21 Dias | Prévia histórica</title>
-                <meta name="robots" content="noindex, nofollow" />
+                <title>{`Mesa de Salomão - Jornada de 21 Dias${isPreview ? ' | Prévia histórica' : ''}`}</title>
+                <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'index, follow'} />
             </Helmet>
-            <aside role="status" className="border-b border-amber-300 bg-amber-50 px-6 py-4 font-sans text-base text-brand-dark">
+            {isPreview && <aside role="status" className="border-b border-amber-300 bg-amber-50 px-6 py-4 font-sans text-base text-brand-dark">
                 <strong>Prévia histórica, ainda não publicada.</strong> Layout recuperado do commit ebb417e, com valor e período atualizados para esta edição. Imagens e conteúdo complementar ainda estão em validação. Integração de pagamento em validação; o checkout depende da habilitação do servidor. Não efetue pagamentos durante a revisão.
                 {' '}<Link to="/" className="underline">Voltar para a home</Link>
-            </aside>
+            </aside>}
             <Hero />
             <ScrollReveal><Authority /></ScrollReveal>
             <ScrollReveal delay={100}><Cycles /></ScrollReveal>

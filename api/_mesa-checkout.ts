@@ -106,7 +106,7 @@ async function notify(order: any) {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'api-key': key },
       signal: AbortSignal.timeout(15000),
       body: JSON.stringify({
-        sender: { name: 'Instituto Ariana Borges', email: 'contato@arianaborges.com' },
+        sender: { name: 'Instituto Ariana Borges', email: 'nao-responda@arianaborges.com' },
         to: [order.customer], subject: 'Pagamento confirmado: Mesa de Salomão',
         textContent: 'Seu pagamento da Mesa de Salomão, Jornada Completa de 21 Dias, foi confirmado. Período: 21/12/2026 a 10/01/2027. Para orientações de acesso, fale com o Instituto Ariana Borges: https://wa.me/558199878407 . Pedido: ' + order.id,
       }),
