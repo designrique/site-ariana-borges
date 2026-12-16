@@ -1,0 +1,42 @@
+{
+  "src/pages/MesaOriginal/components/Hero.tsx": {
+    "source": "components/Hero.tsx",
+    "commit": "ebb417e",
+    "sha256": "c39f8b748ffaccb7703179b25210c039459ed05d145c2c224eef7b11e1e10325"
+  },
+  "src/pages/MesaOriginal/components/Authority.tsx": {
+    "source": "components/Authority.tsx",
+    "commit": "ebb417e",
+    "sha256": "fdacc6bee7c74e12091f959a4a0e24b03cbbe72deb9f4dc1821e64080b41af05"
+  },
+  "src/pages/MesaOriginal/components/Cycles.tsx": {
+    "source": "components/Cycles.tsx",
+    "commit": "ebb417e",
+    "sha256": "d8c841c124c79f88b869a29afe9d6782edf1113b884f9d2f524a927cd5ec4661"
+  },
+  "src/pages/MesaOriginal/components/Experience.tsx": {
+    "source": "components/Experience.tsx",
+    "commit": "ebb417e",
+    "sha256": "4dd36a8bc65a20de99cc19e7d272ea912df5bef5478188b39c44496660109623"
+  },
+  "src/pages/MesaOriginal/components/Pricing.tsx": {
+    "source": "components/Pricing.tsx",
+    "commit": "ebb417e",
+    "sha256": "8ae23aef1c5226dafb87cb8a8c7a61043e6dd17a213781a837ac6b0dce39f067"
+  },
+  "src/pages/MesaOriginal/components/Testimonials.tsx": {
+    "source": "components/Testimonials.tsx",
+    "commit": "ebb417e",
+    "sha256": "4fe2f0b9de6e10de8d56dfeeec3142eed2cebc796de06f34dc3cfdb099334577"
+  },
+  "src/pages/MesaOriginal/components/ScrollReveal.tsx": {
+    "source": "components/ScrollReveal.tsx",
+    "commit": "ebb417e",
+    "sha256": "cd006b89b792e6492c3b8a7306374792786f5cf995523394b32b8ff469dc1928"
+  },
+  "src/pages/MesaOriginal/types.ts": {
+    "source": "types.ts",
+    "commit": "ebb417e",
+    "sha256": "f6f127c226b2c3c765e3a0234779d2bfb0d8a4812b390d3db56d53b81dd1776d"
+  }
+}

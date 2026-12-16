@@ -1,3 +1,4 @@
+import { MESA_PREFIX, mesaWebhook } from './_mesa-checkout';
 import crypto from 'crypto';
 import { getCurrentPortal, type PortalInfo } from './_portals';
 
@@ -167,6 +168,7 @@ export default async function handler(req: any, res: any) {
 
     try {
         const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+        if (typeof data?.order_nsu === 'string' && data.order_nsu.startsWith(MESA_PREFIX)) return mesaWebhook({ ...req, body: data }, res);
         console.log('Received webhook from InfinitePay:', JSON.stringify(data, null, 2));
 
         // BLOQUEIO TESTE: payloads com order_nsu/transaction_nsu prefixados "TEST"

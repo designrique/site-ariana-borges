@@ -1,3 +1,4 @@
+import { MESA_PRODUCT, MESA_PREFIX, mesaVerify, mesaResponse } from './_mesa-checkout';
 const INFINITEPAY_VERIFY_URL = 'https://api.infinitepay.io/invoices/public/checkout/payment_check';
 const HANDLE = 'institutoarianaborges';
 
@@ -7,7 +8,12 @@ export default async function handler(req: any, res: any) {
     }
 
     try {
-        const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+        let body;
+        try { body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; }
+        catch { return res.status(400).json({ error: 'JSON inválido.' }); }
+        if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'Payload inválido.' });
+        if (body?.product === MESA_PRODUCT || (typeof body?.order_nsu === 'string' && body.order_nsu.startsWith(MESA_PREFIX))) return mesaResponse(res, () => mesaVerify(body));
+        if (process.env.MESA_PREVIEW_ONLY === '1') return res.status(403).json({ error: 'Apenas a integração da Mesa está disponível nesta prévia.' });
         const { order_nsu, transaction_nsu, slug } = body;
 
         if (!order_nsu || !transaction_nsu || !slug) {

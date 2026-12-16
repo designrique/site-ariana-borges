@@ -108,7 +108,14 @@ async function sendFile(res, file) {
 createServer(async (req, res) => {
   try {
     const pathname = cleanPath(req.url || '/');
-    if (pathname.startsWith('/api/') || pathname === '/webhook-infinitepay') return await handleApi(req, res, pathname);
+    if (pathname.startsWith('/api/') || pathname === '/webhook-infinitepay') {
+      if (process.env.MESA_PREVIEW_ONLY === '1' && !['/api/create-checkout', '/api/verify-payment'].includes(pathname)) {
+        res.writeHead(503, { 'content-type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'API não disponível nesta prévia.' }));
+        return;
+      }
+      return await handleApi(req, res, pathname);
+    }
 
     if (pathname === '/') {
       const host = String(req.headers.host || '').split(':')[0].toLowerCase();
