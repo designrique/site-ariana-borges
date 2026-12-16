@@ -95,8 +95,17 @@ export async function mesaCreate(body: any, req: any) {
   await save(order);
   return { checkout_url: order.checkout_url, order_nsu: id };
 }
+function mesaGroupUrl(): string | undefined {
+  const raw = process.env.MESA_WHATSAPP_GROUP_URL;
+  if (!raw || raw !== raw.trim()) return;
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:' && url.hostname === 'chat.whatsapp.com' && !url.username && !url.password && !url.port && /^\/[A-Za-z0-9]{22}$/.test(url.pathname)) return raw;
+  } catch { /* Invalid configuration must not release an arbitrary destination. */ }
+}
 async function notify(order: any) {
   const key = process.env.BREVO_API_KEY;
+  const groupUrl = mesaGroupUrl();
   if (!key || ['sent', 'sending', 'uncertain'].includes(order.notification)) return;
   // ponytail: durable claim avoids duplicate emails on replay; crash in sending needs manual reconciliation.
   order.notification = 'sending';
@@ -108,7 +117,7 @@ async function notify(order: any) {
       body: JSON.stringify({
         sender: { name: 'Instituto Ariana Borges', email: 'nao-responda@arianaborges.com' },
         to: [order.customer], subject: 'Pagamento confirmado: Mesa de Salomão',
-        textContent: 'Seu pagamento da Mesa de Salomão, Jornada Completa de 21 Dias, foi confirmado. Período: 21/12/2026 a 10/01/2027. Para orientações de acesso, fale com o Instituto Ariana Borges: https://wa.me/558199878407 . Pedido: ' + order.id,
+        textContent: 'Seu pagamento da Mesa de Salomão, Jornada Completa de 21 Dias, foi confirmado. Período: 21/12/2026 a 10/01/2027. Para orientações de acesso, fale com o Instituto Ariana Borges: https://wa.me/558199878407 . Pedido: ' + order.id + (groupUrl ? '\n\nEntre no grupo de WhatsApp da Mesa de Salomão: ' + groupUrl : ''),
       }),
     });
     if (!result.ok) { order.notification = 'failed'; throw new Error('Email provider refused'); }
@@ -148,7 +157,8 @@ export async function mesaVerify(body: any) {
     current.transaction = transaction;
     await save(current);
     await notify(current);
-    return { success: true, paid: true, product: MESA_PRODUCT, amount: PRICE, notification: current.notification || 'not_configured' };
+    const groupUrl = mesaGroupUrl();
+    return { success: true, paid: true, product: MESA_PRODUCT, amount: PRICE, notification: current.notification || 'not_configured', ...(groupUrl ? { group_url: groupUrl } : {}) };
   } finally { await rm(lock, { recursive: true, force: true }); }
 }
 export async function mesaResponse(res: any, task: () => Promise<any>) {

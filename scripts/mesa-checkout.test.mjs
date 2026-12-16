@@ -11,6 +11,8 @@ process.env.MESA_ORDERS_DIR = dir;
 process.env.MESA_PUBLIC_ORIGIN = 'https://previa-mesa.arianaborges.com';
 process.env.MESA_CHECKOUT_ENABLED = '1';
 process.env.BREVO_API_KEY = 'mock-not-a-secret';
+const groupUrl = 'https://chat.whatsapp.com/ABCDEFGHIJKLMNOPQRSTUV?s=sh&p=a&iam=2';
+process.env.MESA_WHATSAPP_GROUP_URL = groupUrl;
 let calls = [];
 let paid = false, success = true, amount = 69800, providerFails = false, badUrl = false, emailTimeout = false;
 const originalFetch = globalThis.fetch;
@@ -46,6 +48,7 @@ test('Mesa: preço fixo, identidade persistida, validação, isolamento e idempo
     }
     const created = await call(create, { product, customer, items: [{ price: 1 }], webhookUrl: 'https://evil.example' });
     assert.equal(created.code, 200);
+    assert.equal(created.data.group_url, undefined, 'creation must not disclose the group');
     assert.equal(calls[0].url, 'https://api.checkout.infinitepay.io/links');
     assert.deepEqual(calls[0].body.items, [{ description: 'Mesa de Salomão - Jornada Completa de 21 Dias', price: 69800, quantity: 1 }]);
     assert.equal(calls[0].body.webhook_url, `${process.env.MESA_PUBLIC_ORIGIN}/api/mesa-webhook`);
@@ -58,7 +61,9 @@ test('Mesa: preço fixo, identidade persistida, validação, isolamento e idempo
     const params = { product, order_nsu: id, slug: id, transaction_nsu: 'transaction-fixture-1' };
     const webhook = (await import('../.server/api/mesa-webhook.js')).default;
     const shared = (await import('../.server/api/webhook-infinitepay.js')).default;
-    assert.equal((await call(verify, params)).data.paid, false);
+    const pending = (await call(verify, params)).data;
+    assert.equal(pending.paid, false);
+    assert.equal(pending.group_url, undefined, 'pending must not disclose the group');
     assert.equal(calls.filter(c => c.url.includes('brevo')).length, 0);
     assert.equal((await call(webhook, { ...params, invoice_slug: id, paid: true, status: 'approved' })).code, 503);
     paid = true;
@@ -76,11 +81,18 @@ test('Mesa: preço fixo, identidade persistida, validação, isolamento e idempo
     // Forged status/customer never chooses the recipient or product.
     const good = await call(shared, { ...params, invoice_slug: id, status: 'approved', customer: { email: 'attacker@example.invalid' } });
     assert.equal(good.code, 200);
+    assert.equal(good.data.group_url, groupUrl, 'only verified payment receives the server group');
     const emails = calls.filter(c => c.url.includes('brevo'));
     assert.equal(emails.length, 1);
     assert.equal(emails[0].body.to[0].email, customer.email);
     assert.equal(emails[0].body.sender.email, 'nao-responda@arianaborges.com');
     assert.match(emails[0].body.subject, /Mesa de Salomão/);
+    assert.ok(emails[0].body.textContent.includes(groupUrl));
+    for (const invalid of ['', 'https://evil.example/group', 'javascript:alert(1)', 'https://chat.whatsapp.com.evil.example/ABCDEFGHIJKLMNOPQRSTUV', 'https://user:pass@chat.whatsapp.com/ABCDEFGHIJKLMNOPQRSTUV', 'https://chat.whatsapp.com:444/ABCDEFGHIJKLMNOPQRSTUV', 'https://chat.whatsapp.com/short', groupUrl + '\n']) {
+      process.env.MESA_WHATSAPP_GROUP_URL = invalid;
+      assert.equal((await call(verify, params)).data.group_url, undefined, 'invalid group config must fail closed');
+    }
+    process.env.MESA_WHATSAPP_GROUP_URL = groupUrl;
     assert.doesNotMatch(JSON.stringify(emails), /Clube do Livro|EAEoS3N7tCWKMO81NY9Uv8|Ger8AXq6rUyGxic3ijbXlf/);
     await call(webhook, { ...params, invoice_slug: id });
     assert.equal((await call(verify, params)).data.paid, true);
