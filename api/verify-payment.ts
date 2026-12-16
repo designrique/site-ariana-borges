@@ -1,4 +1,5 @@
 import { MESA_PRODUCT, MESA_PREFIX, mesaVerify, mesaResponse } from './_mesa-checkout';
+export { resumeMesaSheets } from './_mesa-checkout';
 const INFINITEPAY_VERIFY_URL = 'https://api.infinitepay.io/invoices/public/checkout/payment_check';
 const HANDLE = 'institutoarianaborges';
 

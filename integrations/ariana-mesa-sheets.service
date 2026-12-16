@@ -1,0 +1,26 @@
+[Unit]
+Description=Private event bridge for Mesa paid orders to Google Sheets
+After=network-online.target tailscaled.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/root/.secrets/ariana-mesa-sheets.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/root/.hermes/installs/76f6e7e5145b5f39/environments/af1cb87bf2334dbd8acb559909fd190f/venv/bin/python3 /opt/ariana-mesa-sheets/current/mesa_sheets_relay.py
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/.hermes/google_token.json
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target
