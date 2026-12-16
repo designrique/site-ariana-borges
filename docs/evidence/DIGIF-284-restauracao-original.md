@@ -1,5 +1,9 @@
 # DIGIF-284: restauração original, prévia não publicada
 
+## Checkout próprio implementado, ainda sem cobrança ativa
+
+A autorização de Henrique para integrar pagamento prevalece sobre os bloqueios anteriores desta evidência. CTAs agora abrem formulário; a API cria pedidos identificados e confirma a Mesa sem usar a classificação por valor do Clube. A prévia usa Node na porta4186 e bloqueia cobranças por flag. Doze testes de interface, suíte de API simulada e build passaram; apenas consulta negativa de status foi feita na InfinitePay real. Revisão independente realizada, com achados e correções em DIGIF-284-review.md. Volume persistente e publicação/ativação ainda pendentes. Contrato, saídas, hashes e operação em [DIGIF-284-checkout.md](DIGIF-284-checkout.md).
+
 ## Lista de benefícios ampliada
 
 Itens de Experience agora20/24px semibold em cinza escuro, com check28px dourado. RED390 mediu16px; GREEN4/4 viewports, build e diff-check passaram. Navegador público confirmou24px/600, cor rgb44 44 44, sem overflow e inspeção visual confirmou legibilidade. Textos e demais seções preservados; sem produção.

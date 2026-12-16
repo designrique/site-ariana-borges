@@ -1,5 +1,6 @@
 import React from 'react';
 import { Star } from 'lucide-react';
+import CheckoutButton from './CheckoutButton';
 import { PricingOption } from '../types';
 
 const plans: PricingOption[] = [
@@ -48,9 +49,9 @@ const Pricing: React.FC = () => {
                 ))}
               </ul>
 
-              <button className={`w-full py-4 rounded-xl font-bold transition-colors ${plan.recommended ? 'bg-brand-gold text-white hover:bg-yellow-600' : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-brand-gold hover:text-brand-gold'}`}>
+              <CheckoutButton className={`w-full py-4 rounded-xl font-bold transition-colors ${plan.recommended ? 'bg-brand-gold text-white hover:bg-yellow-600' : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-brand-gold hover:text-brand-gold'}`}>
                 Garantir Minha Vaga
-              </button>
+              </CheckoutButton>
             </div>
           ))}
         </div>

@@ -59,5 +59,9 @@ Thumbs.db
 .claude/settings.local.json
 .aiox/install-log.txt
 
+# Mesa checkout order data, never public or versioned
+.mesa-orders/
+.mesa-test-*
+
 # FUSE deleted-but-open file leftovers
 **/.fuse_hidden*

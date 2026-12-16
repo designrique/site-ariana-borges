@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Home from '@/pages/Home';
 import MesaDeSalomao from '@/pages/MesaDeSalomao';
+import MesaThankYou from '@/pages/MesaOriginal/ThankYou';
 import Sobre from '@/pages/Sobre';
 import TerapiaIndividual from '@/pages/TerapiaIndividual';
 import FormacaoTerapeutas from '@/pages/FormacaoTerapeutas';
@@ -243,6 +244,7 @@ const MainContent = () => {
         <Routes>
           <Route path="/" element={getRootPage()} />
           <Route path="/mesa-de-salomao" element={<MesaDeSalomao />} />
+          <Route path="/mesa-de-salomao/obrigado" element={<MesaThankYou />} />
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/quem-sou" element={<Sobre />} />
           <Route path="/terapia-individual" element={<TerapiaIndividual />} />

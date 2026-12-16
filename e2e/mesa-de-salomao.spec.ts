@@ -55,7 +55,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.getByRole('img', { name: 'Preview Aula', exact: true })).toHaveCount(0);
     await expect(page.getByText('Gravação exclusiva da sintonização enviada diariamente', { exact: true })).toBeVisible();
     await expect(page.locator('img[src*="picsum.photos"]')).toHaveCount(0);
-    await expect(page.getByText('R$698,00', { exact: true })).toHaveCount(1);
+    await expect(page.getByText('R$698,00', { exact: true }).filter({ visible: true })).toHaveCount(1);
     await expect(page).toHaveTitle(/Jornada de 21 Dias/);
     await expect(page.locator('time[datetime="2026-12-21"]').first()).toHaveText('21/12/2026');
     await expect(page.locator('time[datetime="2027-01-10"]').first()).toHaveText('10/01/2027');
@@ -64,6 +64,15 @@ for (const width of [320, 390, 768, 1440]) {
     }
     expect(await page.locator('iframe[src*="infinitepay"], a[href*="infinitepay"], form[action]').count()).toBe(0);
     await page.getByRole('button', { name: 'Garantir Minha Vaga' }).first().click();
+    const checkoutDialog = page.getByRole('dialog', { name: 'Inscrição na Mesa de Salomão' });
+    await expect(checkoutDialog).toBeVisible();
+    const bounds = await checkoutDialog.boundingBox();
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(900);
+    await expect(checkoutDialog.getByLabel('Nome completo')).toBeVisible();
+    await expect(checkoutDialog.getByLabel('E-mail')).toBeVisible();
+    if (width === 390) await checkoutDialog.screenshot({ path: 'docs/evidence/mesa-checkout-390.png' });
+    await checkoutDialog.getByRole('button', { name: 'Fechar inscrição' }).click();
     expect(context.pages()).toHaveLength(1);
     await expect(page).toHaveURL(/\/mesa-de-salomao$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -78,3 +87,75 @@ for (const width of [320, 390, 768, 1440]) {
     await page.screenshot({ path: `docs/evidence/mesa-original-${width}.png`, fullPage: true });
   });
 }
+
+test('CTAs abrem formulário e erro da API permite tentar novamente, sem rede financeira real', async ({ page }) => {
+  await page.goto('/mesa-de-salomao');
+  const dialog = page.getByRole('dialog', { name: 'Inscrição na Mesa de Salomão' });
+  for (const name of ['Inscreva-se Agora', 'Garantir Minha Vaga', 'Garanta sua vaga na Mesa de Salomão']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+  }
+  let requests = 0;
+  await page.route('**/api/create-checkout', async route => {
+    requests++;
+    expect(route.request().postDataJSON()).toEqual({ product: 'mesa-salomao-2026', customer: { name: 'Cliente Teste', email: 'fixture@example.invalid' } });
+    await route.fulfill({ status: 503, json: { error: 'Checkout em validação.' } });
+  });
+  await page.getByRole('button', { name: 'Inscreva-se Agora', exact: true }).click();
+  await dialog.getByLabel('Nome completo').fill('Cliente Teste');
+  await dialog.getByLabel('E-mail').fill('fixture@example.invalid');
+  await dialog.getByRole('button', { name: 'Continuar para InfinitePay' }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Checkout em validação.');
+  await expect(dialog.getByRole('button', { name: 'Continuar para InfinitePay' })).toBeEnabled();
+  expect(requests).toBe(1);
+});
+
+for (const scenario of ['pending', 'paid', 'error', 'wrong-product'] as const) {
+  test(`retorno da Mesa: ${scenario}, provedor simulado`, async ({ page }) => {
+    await page.route('**/api/verify-payment', route => route.fulfill({
+      status: scenario === 'error' ? 502 : 200,
+      json: { success: true, paid: scenario !== 'pending', product: scenario === 'wrong-product' ? 'clube' : 'mesa-salomao-2026', amount: 69800 },
+    }));
+    await page.goto('/mesa-de-salomao/obrigado?order_nsu=fixture&slug=fixture&transaction_nsu=fixture');
+    const expectedTitle = scenario === 'paid' ? 'Pagamento da Mesa de Salomão confirmado' : scenario === 'error' ? 'Não foi possível verificar o pagamento' : 'Pagamento ainda não confirmado';
+    await expect(page.getByRole('heading', { name: expectedTitle, exact: true })).toBeVisible();
+    if (scenario !== 'paid') await expect(page.getByRole('heading', { name: 'Pagamento da Mesa de Salomão confirmado', exact: true })).toHaveCount(0);
+    await expect(page.locator('a[href*="chat.whatsapp.com"]')).toHaveCount(0);
+  });
+}
+
+test('retorno sem parâmetros não declara compra nem dispara consulta', async ({ page }) => {
+  let calls = 0;
+  await page.route('**/api/verify-payment', route => { calls++; return route.abort(); });
+  await page.goto('/mesa-de-salomao/obrigado');
+  await expect(page.getByRole('heading', { name: 'Dados de pagamento não informados' })).toBeVisible();
+  expect(calls).toBe(0);
+});
+
+test('destino com porta não autorizada é recusado no formulário', async ({ page }) => {
+  await page.route('**/api/create-checkout', route => route.fulfill({ json: { checkout_url: 'https://checkout.infinitepay.io:444/institutoarianaborges/fixture' } }));
+  await page.goto('/mesa-de-salomao');
+  await page.getByRole('button', { name: 'Inscreva-se Agora', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Inscrição na Mesa de Salomão' });
+  await dialog.getByLabel('Nome completo').fill('Cliente Teste');
+  await dialog.getByLabel('E-mail').fill('fixture@example.invalid');
+  await dialog.getByRole('button', { name: 'Continuar para InfinitePay' }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Destino de pagamento inválido.');
+  await expect(page).toHaveURL(/\/mesa-de-salomao$/);
+});
+
+test('formulário navega ao checkout validado, com API e destino simulados', async ({ page }) => {
+  const url = 'https://checkout.infinitepay.io/institutoarianaborges/fixture-simulated-checkout';
+  await page.route('**/api/create-checkout', route => route.fulfill({ json: { checkout_url: url } }));
+  await page.route(url, route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<h1>Checkout simulado, sem cobrança</h1>' }));
+  await page.goto('/mesa-de-salomao');
+  await page.getByRole('button', { name: 'Inscreva-se Agora', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Inscrição na Mesa de Salomão' });
+  await dialog.getByLabel('Nome completo').fill('Cliente Teste');
+  await dialog.getByLabel('E-mail').fill('fixture@example.invalid');
+  await dialog.getByRole('button', { name: 'Continuar para InfinitePay' }).click();
+  await expect(page).toHaveURL(url);
+  await expect(page.getByRole('heading', { name: 'Checkout simulado, sem cobrança' })).toBeVisible();
+});
