@@ -16,6 +16,7 @@ const hostHome = new Map([
 ]);
 
 const rewrites = new Map([
+  ['/mesa-de-salomao', 'mesadesalomao.html'],
   ['/dedo-magnetico', 'dedomagnetico.html'],
   ['/dedomagnetico', 'dedomagnetico.html'],
   ['/kundalini-natal', 'kundalininatal.html'],
@@ -108,6 +109,7 @@ async function sendFile(res, file) {
 createServer(async (req, res) => {
   try {
     const pathname = cleanPath(req.url || '/');
+    if (process.env.MESA_PREVIEW_ONLY === '1') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     if (pathname.startsWith('/api/') || pathname === '/webhook-infinitepay') {
       if (process.env.MESA_PREVIEW_ONLY === '1' && !['/api/create-checkout', '/api/verify-payment'].includes(pathname)) {
         res.writeHead(503, { 'content-type': 'application/json; charset=utf-8' });

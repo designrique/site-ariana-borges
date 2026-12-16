@@ -56,7 +56,8 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.getByText('Gravação exclusiva da sintonização enviada diariamente', { exact: true })).toBeVisible();
     await expect(page.locator('img[src*="picsum.photos"]')).toHaveCount(0);
     await expect(page.getByText('R$698,00', { exact: true }).filter({ visible: true })).toHaveCount(1);
-    await expect(page).toHaveTitle(/Jornada de 21 Dias/);
+    await expect(page).toHaveTitle(/Mesa de Salomão \| 21 dias com Ariana Borges/);
+    await expect(page.locator('meta[property="og:image"]').last()).toHaveAttribute('content', 'https://arianaborges.com/og-mesa-de-salomao.jpg');
     await expect(page.locator('time[datetime="2026-12-21"]').first()).toHaveText('21/12/2026');
     await expect(page.locator('time[datetime="2027-01-10"]').first()).toHaveText('10/01/2027');
     for (const obsolete of ['R$333,00', 'R$555,00', 'R$111,00', '33 dias', '33 Dias', '12 dias', '11 de dezembro', '01 de janeiro', 'Ciclo Individual', 'MAIS ESCOLHIDO']) {
