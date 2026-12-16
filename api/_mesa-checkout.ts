@@ -129,6 +129,72 @@ async function notify(order: any) {
   await save(order);
   if (order.notification === 'failed') throw new MesaError(502, 'Pagamento confirmado; notificação pendente de reenvio.');
 }
+const sheetJobsKey = Symbol.for('ariana.mesa.sheet.jobs');
+function sheetsConfigured() {
+  return process.env.MESA_SHEETS_URL === 'http://100.101.198.46:9148/mesa-paid' && (process.env.MESA_SHEETS_TOKEN || '').length >= 32;
+}
+function scheduleMesaSheet(id: string, delay = 0) {
+  if (!sheetsConfigured() || !ORDER_RE.test(id)) return;
+  const shared = globalThis as any;
+  const jobs: Map<string, ReturnType<typeof setTimeout> | null> = shared[sheetJobsKey] ||= new Map();
+  if (jobs.has(id)) return;
+  const timer = setTimeout(async () => {
+    jobs.set(id, null);
+    let locked = false, retry = false, order: any;
+    let lock: string | undefined;
+    try {
+      lock = orderPath(id) + '.lock';
+      await mkdir(lock); locked = true;
+      order = await load(id);
+      if (order.paid !== true || order.product !== MESA_PRODUCT || order.amount !== PRICE || order.sheetSync === 'synced') return;
+      order.sheetSync = 'pending';
+      await save(order);
+      await rm(lock, { recursive: true, force: true }); locked = false;
+      const response = await fetch(process.env.MESA_SHEETS_URL!, {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.MESA_SHEETS_TOKEN },
+        body: JSON.stringify({ id: order.id, product: order.product, paid: order.paid, amount: order.amount, customer: order.customer, createdAt: order.createdAt, transaction: order.transaction, slug: order.slug, notification: order.notification }),
+      });
+      if (!response.ok) throw new Error('Sheet relay unavailable');
+      const result = await response.json();
+      if (result.synced !== true || result.order_id !== id) throw new Error('Sheet acknowledgment mismatch');
+      // Keep network IO outside the payment lock; re-read before updating sync metadata.
+      await mkdir(lock); locked = true;
+      order = await load(id);
+      order.sheetSync = 'synced';
+      order.sheetSyncedAt = new Date().toISOString();
+      await save(order);
+    } catch (error: any) {
+      retry = !(error instanceof MesaError && error.status === 404);
+      if (order && locked) {
+        order.sheetSync = 'pending';
+        try { await save(order); } catch { /* paid remains durable; startup recovery retries without a marker. */ }
+      }
+      if (error.code !== 'EEXIST') console.error('Mesa sheet sync pending', id, error.name);
+    } finally {
+      if (locked && lock) { try { await rm(lock, { recursive: true, force: true }); } catch { console.error('Mesa sheet lock cleanup pending', id); } }
+      jobs.delete(id);
+      // ponytail: durable paid orders + one timer per ID; retry only failed events, never poll payments.
+      if (retry) scheduleMesaSheet(id, 30000);
+    }
+  }, delay);
+  timer.unref();
+  jobs.set(id, timer);
+}
+export async function resumeMesaSheets() {
+  if (!sheetsConfigured()) return;
+  let files: string[];
+  try { files = await (await import('node:fs/promises')).readdir(directory()); }
+  catch (error: any) { if (error.code === 'ENOENT') return; throw error; }
+  for (const file of files) {
+    const id = file.replace(/\.json$/, '');
+    if (!file.endsWith('.json') || !ORDER_RE.test(id)) continue;
+    try {
+      const order = await load(id);
+      if (order.paid === true && order.product === MESA_PRODUCT && order.amount === PRICE && order.sheetSync !== 'synced') scheduleMesaSheet(id);
+    } catch { console.error('Mesa sheet recovery skipped an unreadable order', id); }
+  }
+}
 export async function mesaVerify(body: any) {
   const id = body.order_nsu;
   const slug = body.slug ?? body.invoice_slug;
@@ -146,6 +212,7 @@ export async function mesaVerify(body: any) {
     if (error.code === 'EEXIST') throw new MesaError(409, 'Confirmação em andamento. Tente novamente.');
     throw error;
   }
+  let queueSheet = false;
   try {
     const current = await load(id);
     if (current.transaction && current.transaction !== transaction) throw new MesaError(400, 'Transação não corresponde ao pedido.');
@@ -156,10 +223,14 @@ export async function mesaVerify(body: any) {
     current.paid = true;
     current.transaction = transaction;
     await save(current);
+    queueSheet = true;
     await notify(current);
     const groupUrl = mesaGroupUrl();
     return { success: true, paid: true, product: MESA_PRODUCT, amount: PRICE, notification: current.notification || 'not_configured', ...(groupUrl ? { group_url: groupUrl } : {}) };
-  } finally { await rm(lock, { recursive: true, force: true }); }
+  } finally {
+    await rm(lock, { recursive: true, force: true });
+    if (queueSheet) scheduleMesaSheet(id);
+  }
 }
 export async function mesaResponse(res: any, task: () => Promise<any>) {
   try { return res.status(200).json(await task()); }

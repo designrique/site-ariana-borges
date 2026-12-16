@@ -106,6 +106,13 @@ async function sendFile(res, file) {
   createReadStream(full).pipe(res);
 }
 
+if (process.env.MESA_SHEETS_URL && process.env.MESA_SHEETS_TOKEN) {
+  try {
+    const { resumeMesaSheets } = await import(pathToFileURL(path.join(apiDir, 'verify-payment.js')).href);
+    await resumeMesaSheets();
+  } catch { console.error('Mesa sheet recovery pending; checkout remains available.'); }
+}
+
 createServer(async (req, res) => {
   try {
     const pathname = cleanPath(req.url || '/');
