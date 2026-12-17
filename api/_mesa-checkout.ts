@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mesaCheckoutUrl } from '../src/lib/mesaCheckoutUrl';
 
 export const MESA_PRODUCT = 'mesa-salomao-2026';
 export const MESA_PREFIX = `${MESA_PRODUCT}-`;
@@ -83,14 +84,11 @@ export async function mesaCreate(body: any, req: any) {
     redirect_url: origin + '/mesa-de-salomao/obrigado', webhook_url: origin + '/api/mesa-webhook', customer,
   });
   let url: URL;
-  try { url = new URL(data.url || data.checkout_url); }
-  catch { throw new MesaError(502, 'Resposta de checkout inválida.'); }
-  if (url.protocol !== 'https:' || url.hostname !== 'checkout.infinitepay.io' || url.username || url.password || url.port || !url.pathname.startsWith('/' + HANDLE + '/')) {
-    throw new MesaError(502, 'Destino de checkout inválido.');
-  }
-  const slug = url.pathname.replace(/\/$/, '').split('/').pop();
-  if (!slug || !/^[a-zA-Z0-9_-]{1,160}$/.test(slug)) throw new MesaError(502, 'Identificador da fatura inválido.');
-  order.slug = slug;
+  try { url = mesaCheckoutUrl(data.url || data.checkout_url); }
+  catch { throw new MesaError(502, 'Destino de checkout inválido.'); }
+  // Encrypted links expose no invoice slug; bind it only after payment_check succeeds.
+  const slug = url.pathname.match(/^\/institutoarianaborges\/([a-zA-Z0-9_-]{1,160})\/?$/)?.[1];
+  if (slug) order.slug = slug;
   order.checkout_url = url.href;
   await save(order);
   return { checkout_url: order.checkout_url, order_nsu: id };
@@ -199,11 +197,11 @@ export async function mesaVerify(body: any) {
   const id = body.order_nsu;
   const slug = body.slug ?? body.invoice_slug;
   const transaction = body.transaction_nsu;
-  if (typeof id !== 'string' || typeof slug !== 'string' || typeof transaction !== 'string' || !/^[a-zA-Z0-9_-]{1,160}$/.test(transaction)) {
+  if (typeof id !== 'string' || typeof slug !== 'string' || !/^[a-zA-Z0-9_-]{1,160}$/.test(slug) || typeof transaction !== 'string' || !/^[a-zA-Z0-9_-]{1,160}$/.test(transaction)) {
     throw new MesaError(400, 'Dados de confirmação inválidos.');
   }
   const order = await load(id);
-  if (order.product !== MESA_PRODUCT || order.amount !== PRICE || order.slug !== slug || (order.transaction && order.transaction !== transaction)) {
+  if (order.product !== MESA_PRODUCT || order.amount !== PRICE || (order.slug && order.slug !== slug) || (!order.slug && !order.checkout_url) || (order.transaction && order.transaction !== transaction)) {
     throw new MesaError(400, 'Fatura não corresponde ao pedido da Mesa.');
   }
   const lock = orderPath(id) + '.lock';
@@ -215,12 +213,13 @@ export async function mesaVerify(body: any) {
   let queueSheet = false;
   try {
     const current = await load(id);
-    if (current.transaction && current.transaction !== transaction) throw new MesaError(400, 'Transação não corresponde ao pedido.');
+    if ((current.slug && current.slug !== slug) || (current.transaction && current.transaction !== transaction)) throw new MesaError(400, 'Transação não corresponde ao pedido.');
     // Webhooks have no signature. Never trust a paid/status flag from the request.
     const checked = await provider('/payment_check', { handle: HANDLE, order_nsu: id, transaction_nsu: transaction, slug });
     if (checked.success !== true || checked.paid !== true) return { success: false, paid: false, product: MESA_PRODUCT };
     if (checked.amount !== PRICE) throw new MesaError(400, 'Valor confirmado não corresponde à jornada.');
     current.paid = true;
+    current.slug = slug;
     current.transaction = transaction;
     await save(current);
     queueSheet = true;

@@ -162,8 +162,9 @@ test('destino com porta não autorizada é recusado no formulário', async ({ pa
   await expect(page).toHaveURL(/\/mesa-de-salomao$/);
 });
 
-test('formulário navega ao checkout validado, com API e destino simulados', async ({ page }) => {
-  const url = 'https://checkout.infinitepay.io/institutoarianaborges/fixture-simulated-checkout';
+for (const destination of ['institutoarianaborges/fixture-simulated-checkout', 'institutoarianaborges?lenc=synthetic-token.v1.signature']) {
+test(`formulário navega ao checkout validado: ${destination}`, async ({ page }) => {
+  const url = 'https://checkout.infinitepay.io/' + destination;
   await page.route('**/api/create-checkout', route => route.fulfill({ json: { checkout_url: url } }));
   await page.route(url, route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<h1>Checkout simulado, sem cobrança</h1>' }));
   await page.goto('/mesa-de-salomao');
@@ -175,3 +176,4 @@ test('formulário navega ao checkout validado, com API e destino simulados', asy
   await expect(page).toHaveURL(url);
   await expect(page.getByRole('heading', { name: 'Checkout simulado, sem cobrança' })).toBeVisible();
 });
+}
