@@ -1,5 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { mesaCheckoutUrl } from '../../../lib/mesaCheckoutUrl';
 
 export default function CheckoutButton({ children, className }: { children: React.ReactNode; className: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,10 +25,7 @@ export default function CheckoutButton({ children, className }: { children: Reac
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Não foi possível iniciar o pagamento.');
-      const url = new URL(data.checkout_url);
-      if (url.protocol !== 'https:' || url.hostname !== 'checkout.infinitepay.io' || url.username || url.password || url.port || !url.pathname.startsWith('/institutoarianaborges/')) {
-        throw new Error('Destino de pagamento inválido.');
-      }
+      const url = mesaCheckoutUrl(data.checkout_url);
       window.location.assign(url.href);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Falha ao iniciar o pagamento. Tente novamente.');
